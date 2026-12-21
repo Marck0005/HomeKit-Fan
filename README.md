@@ -10,20 +10,24 @@ Apple Home  --Wi-Fi-->  ESP32-C3  --SPI-->  CC1101  --434 MHz-->  Fan
 
 ## Hardware
 
-- ESP32-C3 board (built for `esp32-c3-devkitm-1`)
+- ESP32-C3 board (an ESP32-C3 Super Mini, using the `esp32-c3-devkitm-1` PlatformIO configuration)
 - CC1101 module with a 433 MHz antenna
 - USB cable, and any 5 V USB charger once it is set up
 
-| CC1101 | ESP32-C3 |
-|---|---|
-| VCC | 3.3 V (**not 5 V**) |
-| GND | GND |
-| SCK | GPIO 4 |
-| MISO | GPIO 5 |
-| MOSI | GPIO 6 |
-| CSN | GPIO 10 |
-| GDO0 | GPIO 2 |
-| GDO2 | GPIO 3 |
+![Wiring diagram: CC1101 to ESP32-C3](docs/wiring.svg)
+
+| CC1101 | Pin no. | ESP32-C3 |
+|---|---|---|
+| VCC | 2 | 3.3 V (**not 5 V**) |
+| GND | 1 | GND |
+| SCK | 5 | GPIO 4 |
+| MISO | 7 | GPIO 5 |
+| MOSI | 6 | GPIO 6 |
+| CSN | 4 | GPIO 10 |
+| GDO0 | 3 | GPIO 2 |
+| GDO2 | 8 | GPIO 3 |
+
+Pin numbers are for the common 2x4-header CC1101 module. The diagram shows an ESP32-C3 Super Mini. Other boards may differ, so check the pinout of yours before connecting power.
 
 ## Getting started
 
@@ -136,6 +140,7 @@ HomeKit does not work while this firmware is loaded. Upload the main firmware ag
 ```
 src/main.cpp      Main firmware (HomeKit + radio)
 diagnostics/      Diagnostic firmware and serial bridge
+docs/             Wiring diagram
 platformio.ini    Build configuration
 ```
 
