@@ -1,0 +1,4 @@
+# Local captures and commands
+capture.log
+commands.txt
+__pycache__/
